@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Gaming League (SGL) — FC Mobile Tournament</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --card2: #1a243d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #00e676;
+      --gold: #fbbf24;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --border: #253354;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-bottom: 2px solid var(--green);
+      padding: 14px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .site-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #0b0f19;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+    header h1 { margin: 0; font-size: 1.35rem; color: var(--green); letter-spacing: 0.5px; }
+    header p { margin: 2px 0 0; font-size: 0.85rem; color: var(--gold); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    nav button.active {
+      background: var(--green);
+      color: #052e16;
+      border-color: var(--green);
+    }
+    nav button.admin-btn {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    nav button.admin-btn.active {
+      background: var(--gold);
+      color: #111827;
+    }
+    .container { max-width: 1050px; margin: 0 auto; padding: 16px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    h2 { margin-top: 0; color: var(--gold); font-size: 1.2rem; }
+    h3 { margin: 12px 0 8px; font-size: 1rem; color: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .group-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .group-box {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .group-box h4 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .knockout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .ko-stage {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .ko-stage.final-stage {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(251,191,36,0.08), var(--card2));
+    }
+    .ko-stage h4 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .ko-stage.final-stage h4 { color: var(--gold); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--gold); background: rgba(0,0,0,0.2); }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-accept { background: #064e3b; color: #34d399; }
+    .badge-waiting { background: #78350f; color: #fbbf24; }
+    .badge-reject { background: #7f1d1d; color: #fca5a5; }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      vertical-align: middle;
+      border: 1px solid var(--gold);
+      background: #1e293b;
+    }
+    .preview-box {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+    }
+    .preview-box.show { display: flex; }
+    .preview-box img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--green);
+    }
+    .match-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .team-box { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+    .score-pill {
+      background: var(--card2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .final-match-pill {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .notice {
+      background: #1e293b;
+      border-left: 4px solid var(--green);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .notice.show { display: block; }
+    .notice.error { border-left-color: var(--red); }
+    .closed-banner {
+      background: #450a0a;
+      border: 1px solid var(--red);
+      color: #fecaca;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .scroll-x { overflow-x: auto; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+    }
+  
+    .wc-bracket-wrap {
+      overflow-x: auto;
+      padding: 12px 4px 18px;
+      background: radial-gradient(circle at center, rgba(251,191,36,0.08), rgba(11,15,25,0.95));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .wc-bracket {
+      display: grid;
+      grid-template-columns: 125px 120px 120px 135px 175px 135px 120px 120px 125px;
+      gap: 10px;
+      min-width: 1120px;
+      align-items: center;
+    }
+    .wc-col-title {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+    .wc-group-chip {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 7px;
+      padding: 6px 8px;
+      margin-bottom: 7px;
+      font-size: 0.74rem;
+    }
+    .wc-group-chip strong { color: var(--gold); display: block; margin-bottom: 2px; }
+    .wc-group-chip span { color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wc-match-slot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 7px;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      position: relative;
+    }
+    .wc-match-slot .m-code { color: var(--muted); font-size: 0.65rem; display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .wc-team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 3px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .wc-team-row.winner { border-color: var(--green); color: var(--green); font-weight: 700; }
+    .wc-center-trophy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px;
+    }
+    .wc-trophy-icon {
+      font-size: 2.6rem;
+      filter: drop-shadow(0 0 14px rgba(251,191,36,0.55));
+    }
+    .wc-final-box {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(251,191,36,0.18), var(--card2));
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .wc-third-box {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+  
+    .ucl-bracket-wrap {
+      overflow-x: auto;
+      padding: 14px 6px 18px;
+      background: linear-gradient(180deg, rgba(59,130,246,0.12), rgba(11,15,25,0.96));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .ucl-bracket {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(175px, 1fr)) 205px repeat(4, minmax(175px, 1fr));
+      gap: 10px;
+      min-width: 1420px;
+      align-items: center;
+    }
+    .ucl-col-title {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+    .ucl-slot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 6px 7px;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+    }
+    .ucl-slot .m-code {
+      color: var(--muted);
+      font-size: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+    .ucl-team {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 3px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .ucl-team.winner {
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+    .ucl-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px;
+    }
+    .ucl-trophy {
+      font-size: 2.7rem;
+      filter: drop-shadow(0 0 16px rgba(59,130,246,0.65));
+    }
+    .ucl-final-box {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(59,130,246,0.22), var(--card2));
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+  
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+    .stat-card.active-filter {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .player-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <img id="headerSiteLogo" class="site-logo" src="" alt="SGL Logo" />
+    <div style="text-align:left;">
+      <h1>Seven Gaming League (SGL)</h1>
+      <p>FC Mobile অফিসিয়াল টুর্নামেন্ট পোর্টাল</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="openTab('home', this)">হোম / আবেদন</button>
+  <button onclick="openTab('hub', this)">টুর্নামেন্ট হাব</button>
+  <button onclick="openTab('goals', this)">গোল তালিকা</button>
+  <button class="admin-btn" onclick="requestAdmin(this)">অ্যাডমিন প্যানেল</button>
+</nav>
+
+<div class="container">
+  <div id="globalNotice" class="notice"></div>
+
+  <!-- TAB 1: HOME / REGISTRATION -->
+  <div id="tab-home" class="tab active">
+    <!-- SUMMARY STATS CARDS (CLICKABLE) -->
+    <div class="stats-grid">
+      <div class="stat-card" id="statCardAccept" onclick="openStatusModal('Accept')">
+        <div class="stat-num" id="statAcceptCount" style="color:#34d399;">0</div>
+        <div class="stat-label">Accept</div>
+      </div>
+      <div class="stat-card" id="statCardWaiting" onclick="openStatusModal('Waiting')">
+        <div class="stat-num" id="statWaitingCount" style="color:var(--gold);">0</div>
+        <div class="stat-label">Waiting</div>
+      </div>
+      <div class="stat-card" id="statCardCountdown" style="cursor:default; border-color:var(--gold);">
+        <div class="stat-num" id="countdownText" style="color:var(--gold); font-size:1.15rem;">সেট করা হয়নি</div>
+        <div class="stat-label" id="countdownSubLabel">টুর্নামেন্ট শুরু হতে বাকি</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>টুর্নামেন্টে আবেদন করুন</h2>
+      <div id="regClosedBox" class="closed-banner" style="display:none;">
+        দুঃখিত! বর্তমানে আবেদন গ্রহণ বন্ধ আছে। পরবর্তী আপডেটের জন্য অপেক্ষা করুন।
+      </div>
+
+      <form id="regForm" onsubmit="submitApplication(event)">
+        <div style="margin-bottom:14px;">
+          
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <button type="button" class="btn league-btn" data-league="Seven Gaming Cup" onclick="selectLeague('Seven Gaming Cup', this)" style="background:var(--card2); color:var(--text); border:2px solid var(--border);">১. seven gaming cup</button>
+            <button type="button" class="btn league-btn" data-league="Seven Gaming League (SGL) Cup" onclick="selectLeague('Seven Gaming League (SGL) Cup', this)" style="background:var(--card2); color:var(--text); border:2px solid var(--border);">২. Seven Gaming League (SGL)</button>
+            <button type="button" class="btn league-btn" data-league="Fc BD League" onclick="selectLeague('Fc BD League', this)" style="background:var(--card2); color:var(--text); border:2px solid var(--border);">৩. Fc BD League</button>
+            <button type="button" class="btn league-btn" data-league="Fc Asia League Cup" onclick="selectLeague('Fc Asia League Cup', this)" style="background:var(--card2); color:var(--text); border:2px solid var(--border);">৪. Fc Asia cup</button>
+          </div>
+          <input type="hidden" id="rTourney" value="" />
+        </div>
+
+        <div id="regFieldsWrapper" style="display:none;">
+        <div class="grid">
+          <div>
+            <label>১. নাম *</label>
+            <input type="text" id="rName" required placeholder="যেমন: রাকিব হাসান" />
+          </div>
+          <div>
+            <label>২. গেম আইডি নাম (IGN) *</label>
+            <input type="text" id="rIgn" required placeholder="যেমন: SGL_Rakib" />
+          </div>
+          <div>
+            <label>৩. ইউজার আইডি (UID) *</label>
+            <input type="text" id="rUid" required placeholder="যেমন: 892341009" />
+          </div>
+          <div>
+            <label>৪. গেম OVR *</label>
+            <input type="number" id="rOvr" min="1" required placeholder="যেমন: 108" />
+          </div>
+          <div>
+            <label>৫. যোগাযোগ নম্বর বা ইমেইল *</label>
+            <input type="text" id="rContact" required placeholder="মোবাইল বা ইমেইল" />
+          </div>
+          <div id="fieldCountry" style="display:none;">
+            <label>৬. দেশ *</label>
+            <input type="text" id="rCountry" placeholder="যেমন: বাংলাদেশ" />
+          </div>
+          <div id="fieldDistrict" style="display:none;">
+            <label id="labelDistrict">৬. জেলা এবং উপজেলা *</label>
+            <input type="text" id="rDistrict" placeholder="যেমন: গোপালগঞ্জ, সদর" />
+          </div>
+          <div>
+            <label id="labelLogo">৬. টিম লগো বা ছবি (যেকোনো সাইজ ও রেজুলেশন)</label>
+            <input type="file" id="rLogo" accept="image/*" onchange="handleLogoPreview(this)" />
+          </div>
+        </div>
+
+        <div id="logoPreviewBox" class="preview-box">
+          <img id="logoPreviewImg" src="" alt="Preview" />
+          <div style="flex:1;">
+            <div style="font-weight:700; color:var(--green);">ছবি সিলেক্ট হয়েছে (অরিজিনাল রেজুলেশন)</div>
+            <div id="logoFileName" style="font-size:0.82rem; color:var(--muted);"></div>
+          </div>
+          <button type="button" class="btn btn-red btn-sm" onclick="clearLogoPreview()">ছবি মুছুন</button>
+        </div>
+
+        <br />
+        <button type="submit" class="btn btn-green">আবেদন জমা দিন</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" style="display:none;">
+      <h2>আবেদনের বর্তমান তালিকা</h2>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th>প্লেয়ার / টিম</th>
+              <th>গেম আইডি</th>
+              <th>OVR</th>
+              <th>গ্রুপ</th>
+              <th>টুর্নামেন্ট</th>
+              <th>স্ট্যাটাস</th>
+            </tr>
+          </thead>
+          <tbody id="publicAppsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: TOURNAMENT HUB -->
+  <div id="tab-hub" class="tab">
+    <div class="card">
+      <h2>চলমান টুর্নামেন্ট ফরম্যাট: <span id="formatBadge" style="color:var(--green);">World Cup</span></h2>
+      <p id="formatHint" style="font-size:0.85rem; color:var(--muted); margin-top:-6px;"></p>
+    </div>
+
+    <!-- POINTS TABLES (Single for Champions, Separate Groups for World Cup) -->
+    <div class="card">
+      <h2 id="pointsSectionTitle">পয়েন্ট টেবিল</h2>
+      <div id="pointsTableContainer"></div>
+    </div>
+
+    <!-- WORLD CUP VISUAL BRACKET -->
+    <div class="card" id="wcBracketCard">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h2 style="margin:0;">World Cup ভিজ্যুয়াল নক আউট ব্র্যাকেট</h2>
+        <span style="font-size:0.78rem; color:var(--muted);">গ্রুপ ম্যাচ, Round of 16/QF, Semi Final, Third Place ও Final অনুযায়ী লাইভ আপডেট হয়</span>
+      </div>
+      <div class="wc-bracket-wrap">
+        <div id="wcVisualBracket" class="wc-bracket"></div>
+      </div>
+    </div>
+
+    <!-- CHAMPIONS VISUAL BRACKET -->
+    <div class="card" id="uclBracketCard" style="display:none;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h2 style="margin:0;">Champions ভিজ্যুয়াল নক আউট ব্র্যাকেট</h2>
+        <span style="font-size:0.78rem; color:var(--muted);">League Phase → Play-offs → Round of 16 → Quarter Final → Semi Final → 🏆 Final</span>
+      </div>
+      <div class="ucl-bracket-wrap">
+        <div id="uclVisualBracket" class="ucl-bracket"></div>
+      </div>
+    </div>
+
+    <!-- KNOCKOUT & FINAL BRACKET -->
+    <div class="card">
+      <h2>নক আউট রাউন্ড ও ফাইনাল</h2>
+      <div class="knockout-grid">
+        <div class="ko-stage">
+          <h4>Round of 16 / Quarter Final</h4>
+          <div id="koQfList"></div>
+        </div>
+        <div class="ko-stage">
+          <h4>Semi Final</h4>
+          <div id="koSfList"></div>
+        </div>
+        <div class="ko-stage final-stage">
+          <h4>🏆 FINAL MATCH</h4>
+          <div id="koFinalList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL GROUP / LEAGUE FIXTURES -->
+    <div class="card">
+      <h2>গ্রুপ ও লিগ ম্যাচ ফিক্সচার</h2>
+      <div id="fixturesList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: GOALS LEADERBOARD -->
+  <div id="tab-goals" class="tab">
+    <div class="card">
+      <h2>সর্বোচ্চ গোলদাতা ও গোল হজম তালিকা</h2>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th>র‍্যাংক</th>
+              <th>প্লেয়ার / টিম</th>
+              <th>মোট গোল (GF)</th>
+              <th>গোল খেয়েছে (GA)</th>
+              <th>গোল পার্থক্য (GD)</th>
+            </tr>
+          </thead>
+          <tbody id="goalsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: ADMIN PANEL -->
+  <div id="tab-admin" class="tab">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <h2>অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="toggleRegBtn" class="btn btn-gold btn-sm" onclick="toggleRegistration()">আবেদন বন্ধ করুন</button>
+          <button class="btn btn-blue btn-sm" onclick="openChangePin()">পিন পরিবর্তন</button>
+          <button class="btn btn-red btn-sm" onclick="lockAdmin()">লক করুন</button>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <label>টুর্নামেন্ট ফরম্যাট নির্বাচন</label>
+          <select id="adminFormat" onchange="changeFormat(this.value)">
+            <option value="World Cup">World Cup Format (প্রতি গ্রুপে ৪ টিম)</option>
+            <option value="Champions">Champions Format (একটাই টেবিল)</option>
+          </select>
+        </div>
+        <div>
+          <label>প্লেয়ার সংখ্যা সীমা (খালি রাখলে আনলিমিটেড)</label>
+          <input type="text" id="adminLimit" value="আনলিমিটেড" onchange="showNotice('প্লেয়ার সীমা আপডেট হয়েছে: ' + this.value)" />
+        </div>
+        <div>
+          <label>টুর্নামেন্ট শুরুর তারিখ ও সময়</label>
+          <div style="display:flex; gap:6px;">
+            <input type="datetime-local" id="adminStartDate" onchange="setTournamentStart(this.value)" />
+            <button type="button" class="btn btn-red btn-sm" onclick="clearTournamentStart()">রিসেট</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEBSITE LOGO SETTINGS -->
+    <div class="card">
+      <h3>ওয়েবসাইটের লগো পরিবর্তন করুন</h3>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+        <img id="adminSiteLogoPreview" class="site-logo" src="" alt="Current Logo" />
+        <div style="flex:1; min-width:200px;">
+          <label>নতুন লগো ছবি আপলোড করুন</label>
+          <input type="file" id="siteLogoInput" accept="image/*" onchange="handleSiteLogoChange(this)" />
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="resetSiteLogo()">ডিফল্ট SGL লগো</button>
+      </div>
+    </div>
+
+    <!-- ADMIN TOTAL APPLICATIONS CARD -->
+    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom:14px;">
+      <div class="stat-card" id="statCardAll" onclick="openStatusModal('ALL')" style="border-color:var(--green);">
+        <div class="stat-num" id="statAllCount" style="color:var(--green);">0</div>
+        <div class="stat-label">মোট আবেদন (ক্লিক করে তালিকা দেখুন)</div>
+      </div>
+    </div>
+
+    <!-- APPLICATIONS & GROUP ASSIGNMENT -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 style="margin:0;">আবেদনসমূহ ও গ্রুপ নির্ধারণ</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-blue btn-sm" onclick="autoAssignGroups()">অটো গ্রুপ ভাগ করুন (৪ টিম/গ্রুপ)</button>
+          <button class="btn btn-gold btn-sm" onclick="addCustomGroup()">+ নতুন গ্রুপ</button>
+        </div>
+      </div>
+      <div class="scroll-x" style="margin-top:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th>প্লেয়ার</th>
+              <th>UID / যোগাযোগ</th>
+              <th>গ্রুপ (World Cup)</th>
+              <th>স্ট্যাটাস</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="adminAppsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MATCH MANAGEMENT WITH DELETE BUTTON -->
+    <div class="card">
+      <h3>নতুন ম্যাচ ফিক্সচার যোগ করুন</h3>
+      <form onsubmit="addMatch(event)">
+        <div class="grid">
+          <div>
+            <label>টিম ১ (হোম)</label>
+            <input type="text" id="mTeam1" list="acceptedPlayersList" required placeholder="যেমন: SGL_Rakib" />
+          </div>
+          <div>
+            <label>টিম ২ (অ্যাওয়ে)</label>
+            <input type="text" id="mTeam2" list="acceptedPlayersList" required placeholder="যেমন: SGL_Nabil" />
+          </div>
+          <div>
+            <label>রাউন্ড / গ্রুপ</label>
+            <select id="mStage">
+              <option value="Group A">Group A</option>
+              <option value="Group B">Group B</option>
+              <option value="Group C">Group C</option>
+              <option value="Group D">Group D</option>
+              <option value="Round of 16">Round of 16</option>
+              <option value="Quarter Final">Quarter Final</option>
+              <option value="Semi Final">Semi Final</option>
+              <option value="Final">🏆 Final</option>
+            </select>
+          </div>
+          <div>
+            <label>ম্যাচের সময়</label>
+            <input type="text" id="mTime" required placeholder="যেমন: রাত ৯:৩০" />
+          </div>
+        </div>
+        <datalist id="acceptedPlayersList"></datalist>
+        <br />
+        <button type="submit" class="btn btn-green btn-sm">+ ম্যাচ যোগ করুন</button>
+      </form>
+      <h3 style="margin-top:16px;">সব ম্যাচ তালিকা (স্কোর সেভ ও ডিলিট)</h3>
+      <div id="adminMatchesList"></div>
+    </div>
+
+    <div class="card" style="border-color: var(--red);">
+      <h3 style="color:var(--red);">ডেটা ম্যানেজমেন্ট (এক চাপে ডিলিট ও রিস্টোর)</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">
+        টুর্নামেন্ট শেষে সব ডেটা এক চাপে ডিলিট করুন। ভুল করে ডিলিট হলে "১ ক্লিকে রিস্টোর" বাটনে চাপ দিন।
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-red" onclick="clearAllData()">সব ডেটা ডিলিট করুন (১ চাপে)</button>
+        <button class="btn btn-gold" onclick="restoreBackup()">ভুল ডিলিট রিস্টোর করুন (১ ক্লিকে)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PLAYER STATUS LIST MODAL -->
+<div id="statusModal" class="modal-bg" onclick="if(event.target===this) closeStatusModal()">
+  <div class="modal" style="max-width:520px; max-height:82vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+      <h2 id="statusModalTitle" style="margin:0;">প্লেয়ার তালিকা</h2>
+      <button class="btn btn-red btn-sm" onclick="closeStatusModal()">বন্ধ করুন</button>
+    </div>
+    <p id="statusModalDesc" style="font-size:0.84rem; color:var(--muted); margin-top:0;"></p>
+    <div id="statusModalList"></div>
+  </div>
+</div>
+
+<!-- PIN MODAL -->
+<div id="pinModal" class="modal-bg">
+  <div class="modal">
+    <h2 id="pinTitle">অ্যাডমিন পিন দিন</h2>
+    <p id="pinDesc" style="font-size:0.85rem; color:var(--muted);">প্রবেশ করতে আপনার গোপন পিন লিখুন।</p>
+    <input type="password" id="pinInput" placeholder="পিন লিখুন" onkeydown="if(event.key==='Enter') submitPin()" />
+    <div id="pinErr" style="color:var(--red); font-size:0.85rem; margin-top:6px;"></div>
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="btn btn-gold" onclick="submitPin()">নিশ্চিত করুন</button>
+      <button class="btn" style="background:var(--card2); color:var(--text);" onclick="closePinModal()">বাতিল</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const defaultSiteLogo = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+      '<defs>' +
+        '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#fbbf24"/>' +
+          '<stop offset="100%" stop-color="#00e676"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<circle cx="60" cy="60" r="56" fill="#0b0f19" stroke="url(#g)" stroke-width="6"/>' +
+      '<path d="M60 18 L92 32 V62 C92 84 60 100 60 100 C60 100 28 84 28 62 V32 Z" fill="#131b2e" stroke="#fbbf24" stroke-width="3"/>' +
+      '<text x="60" y="65" font-size="30" font-weight="900" fill="#00e676" text-anchor="middle" font-family="system-ui, sans-serif">SGL</text>' +
+      '<text x="60" y="83" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle" font-family="system-ui, sans-serif">FC MOBILE</text>' +
+    '</svg>'
+  );
+
+  const defaultAvatar = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="#1e293b"/><text x="50%" y="56%" font-size="20" fill="#00e676" text-anchor="middle" font-family="sans-serif">SGL</text></svg>'
+  );
+
+  let state = {
+    regOpen: true,
+    format: 'World Cup',
+    pin: null,
+    siteLogo: defaultSiteLogo,
+    tournamentStart: null,
+    apps: [
+      { id: 1, name: 'রাকিব হাসান', ign: 'SGL_Rakib', uid: '89100231', ovr: 108, contact: '01700-000001', fee: 'পেইড', tourney: 'FC World Cup', status: 'Accept', group: 'Group A', logo: defaultAvatar },
+      { id: 2, name: 'নাবিল আহমেদ', ign: 'SGL_Nabil', uid: '89100455', ovr: 106, contact: '01700-000002', fee: 'ফ্রি', tourney: 'FC World Cup', status: 'Accept', group: 'Group A', logo: defaultAvatar },
+      { id: 3, name: 'তানভীর ইসলাম', ign: 'Tanvir_FC', uid: '89100999', ovr: 104, contact: '01700-000003', fee: 'পেইড', tourney: 'FC World Cup', status: 'Accept', group: 'Group A', logo: defaultAvatar },
+      { id: 4, name: 'আরিফ মাহমুদ', ign: 'SGL_Arif', uid: '89201144', ovr: 109, contact: '01711-223344', fee: 'পেইড', tourney: 'FC World Cup', status: 'Accept', group: 'Group A', logo: defaultAvatar },
+      { id: 5, name: 'সাব্বির হোসেন', ign: 'SGL_Sabbir', uid: '89201588', ovr: 107, contact: '01811-556677', fee: 'ফ্রি', tourney: 'FC World Cup', status: 'Accept', group: 'Group B', logo: defaultAvatar },
+      { id: 6, name: 'মেহেদী হাসান', ign: 'Mehdi_UTD', uid: '89201902', ovr: 105, contact: '01911-889900', fee: 'পেইড', tourney: 'FC World Cup', status: 'Accept', group: 'Group B', logo: defaultAvatar },
+      { id: 7, name: 'ইমরান খান', ign: 'Imran_Pro', uid: '89202311', ovr: 110, contact: '01611-334455', fee: 'পেইড', tourney: 'FC World Cup', status: 'Accept', group: 'Group B', logo: defaultAvatar },
+      { id: 8, name: 'ফাহিম চৌধুরী', ign: 'Fahim_7', uid: '89202999', ovr: 106, contact: '01511-445566', fee: 'পেইড', tourney: 'FC World Cup', status: 'Accept', group: 'Group B', logo: defaultAvatar }
+    ],
+    matches: [
+      { id: 101, team1: 'SGL_Rakib', team2: 'SGL_Nabil', stage: 'Group A', time: 'রাত ৯:০০', s1: 3, s2: 1 },
+      { id: 102, team1: 'Tanvir_FC', team2: 'SGL_Arif', stage: 'Group A', time: 'রাত ৯:৩০', s1: 2, s2: 2 },
+      { id: 103, team1: 'SGL_Sabbir', team2: 'Mehdi_UTD', stage: 'Group B', time: 'রাত ১০:০০', s1: 4, s2: 2 },
+      { id: 104, team1: 'Imran_Pro', team2: 'Fahim_7', stage: 'Group B', time: 'রাত ১০:৩০', s1: 3, s2: 1 },
+      { id: 105, team1: 'SGL_Rakib', team2: 'Imran_Pro', stage: 'Semi Final', time: 'রাত ১১:০০', s1: 2, s2: 1 },
+      { id: 106, team1: 'SGL_Rakib', team2: 'SGL_Sabbir', stage: 'Final', time: 'শুক্রবার রাত ১০:০০', s1: 0, s2: 0 }
+    ]
+  };
+
+  let backupState = null;
+  let adminUnlocked = false;
+  let pinMode = 'login';
+  let currentLogoData = defaultAvatar;
+
+  function saveState() {
+    try { localStorage.setItem('sgl_data_v11', JSON.stringify(state)); } catch (e) {}
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem('sgl_data_v11');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.apps) && Array.isArray(parsed.matches)) {
+          state = parsed;
+          if (!state.siteLogo) state.siteLogo = defaultSiteLogo;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function showNotice(msg, isErr = false) {
+    const el = document.getElementById('globalNotice');
+    el.textContent = msg;
+    el.className = 'notice show' + (isErr ? ' error' : '');
+    setTimeout(() => { el.className = 'notice'; }, 4000);
+  }
+
+  function openTab(name, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderAll();
+  }
+
+  function requestAdmin(btn) {
+    if (adminUnlocked) {
+      openTab('admin', btn);
+      return;
+    }
+    pinMode = state.pin ? 'login' : 'setup';
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('pinInput').value = '';
+    if (pinMode === 'setup') {
+      document.getElementById('pinTitle').textContent = 'নতুন অ্যাডমিন পিন সেট করুন';
+      document.getElementById('pinDesc').textContent = 'প্রথমবার প্রবেশ করছেন—একটি গোপন পিন সেট করুন।';
+    } else {
+      document.getElementById('pinTitle').textContent = 'অ্যাডমিন পিন দিন';
+      document.getElementById('pinDesc').textContent = 'অ্যাডমিন প্যানেলে ঢুকতে আপনার গোপন পিন দিন।';
+    }
+    document.getElementById('pinModal').classList.add('show');
+    document.getElementById('pinInput').focus();
+  }
+
+  function openChangePin() {
+    pinMode = 'change';
+    document.getElementById('pinTitle').textContent = 'পিন পরিবর্তন করুন';
+    document.getElementById('pinDesc').textContent = 'আপনার নতুন গোপন পিন লিখুন।';
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('pinModal').classList.add('show');
+  }
+
+  function closePinModal() {
+    document.getElementById('pinModal').classList.remove('show');
+  }
+
+  function submitPin() {
+    const val = document.getElementById('pinInput').value.trim();
+    if (!val) {
+      document.getElementById('pinErr').textContent = 'দয়া করে পিন লিখুন।';
+      return;
+    }
+    if (pinMode === 'setup' || pinMode === 'change') {
+      state.pin = val;
+      saveState();
+      adminUnlocked = true;
+      closePinModal();
+      showNotice('পিন সফলভাবে সেট হয়েছে!');
+      openTab('admin', document.querySelector('.admin-btn'));
+    } else {
+      if (val === state.pin) {
+        adminUnlocked = true;
+        closePinModal();
+        openTab('admin', document.querySelector('.admin-btn'));
+      } else {
+        document.getElementById('pinErr').textContent = 'ভুল পিন! আবার চেষ্টা করুন।';
+      }
+    }
+  }
+
+  function lockAdmin() {
+    adminUnlocked = false;
+    openTab('home', document.querySelector('nav button'));
+    showNotice('অ্যাডমিন প্যানেল লক করা হয়েছে।');
+  }
+
+  function handleSiteLogoChange(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const max = 200;
+        let w = img.width, h = img.height;
+        if (w > h && w > max) { h *= max / w; w = max; }
+        else if (h > max) { w *= max / h; h = max; }
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        state.siteLogo = canvas.toDataURL('image/png');
+        saveState();
+        renderAll();
+        showNotice('ওয়েবসাইটের লগো সফলভাবে পরিবর্তন হয়েছে!');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetSiteLogo() {
+    state.siteLogo = defaultSiteLogo;
+    document.getElementById('siteLogoInput').value = '';
+    saveState();
+    renderAll();
+    showNotice('ডিফল্ট SGL লগো সেট করা হয়েছে।');
+  }
+
+  function selectLeague(leagueName, btn) {
+    document.getElementById('rTourney').value = leagueName || '';
+    document.querySelectorAll('.league-btn').forEach(b => {
+      b.style.background = 'var(--card2)';
+      b.style.color = 'var(--text)';
+      b.style.borderColor = 'var(--border)';
+      b.classList.remove('active');
+    });
+
+    const wrapper = document.getElementById('regFieldsWrapper');
+    if (!leagueName) {
+      if (wrapper) wrapper.style.display = 'none';
+      return;
+    }
+
+    if (btn) {
+      btn.style.background = 'var(--green)';
+      btn.style.color = '#052e16';
+      btn.style.borderColor = 'var(--green)';
+      btn.classList.add('active');
+    }
+
+    if (wrapper) wrapper.style.display = 'block';
+
+    const fieldCountry = document.getElementById('fieldCountry');
+    const fieldDistrict = document.getElementById('fieldDistrict');
+    const rCountry = document.getElementById('rCountry');
+    const rDistrict = document.getElementById('rDistrict');
+    const labelDistrict = document.getElementById('labelDistrict');
+    const labelLogo = document.getElementById('labelLogo');
+
+    if (leagueName === 'Fc BD League') {
+      fieldCountry.style.display = 'none';
+      rCountry.required = false;
+      fieldDistrict.style.display = 'block';
+      rDistrict.required = true;
+      labelDistrict.textContent = '৬. জেলা এবং উপজেলা *';
+      labelLogo.textContent = '৭. টিম লগো বা ছবি (যেকোনো সাইজ ও রেজুলেশন)';
+    } else if (leagueName === 'Fc Asia League Cup') {
+      fieldCountry.style.display = 'block';
+      rCountry.required = true;
+      fieldDistrict.style.display = 'block';
+      rDistrict.required = true;
+      labelDistrict.textContent = '৭. জেলা এবং উপজেলা *';
+      labelLogo.textContent = '৮. টিম লগো বা ছবি (যেকোনো সাইজ ও রেজুলেশন)';
+    } else {
+      fieldCountry.style.display = 'none';
+      rCountry.required = false;
+      fieldDistrict.style.display = 'none';
+      rDistrict.required = false;
+      labelLogo.textContent = '৬. টিম লগো বা ছবি (যেকোনো সাইজ ও রেজুলেশন)';
+    }
+  }
+
+  function handleLogoPreview(input) {
+    const file = input.files && input.files[0];
+    if (!file) { clearLogoPreview(); return; }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      currentLogoData = e.target.result;
+      document.getElementById('logoPreviewImg').src = currentLogoData;
+      document.getElementById('logoFileName').textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+      document.getElementById('logoPreviewBox').classList.add('show');
+    };
+    reader.onerror = () => clearLogoPreview();
+    reader.readAsDataURL(file);
+  }
+
+  function clearLogoPreview() {
+    currentLogoData = defaultAvatar;
+    const input = document.getElementById('rLogo');
+    if (input) input.value = '';
+    document.getElementById('logoPreviewImg').src = '';
+    document.getElementById('logoFileName').textContent = '';
+    document.getElementById('logoPreviewBox').classList.remove('show');
+  }
+
+  function submitApplication(e) {
+    e.preventDefault();
+    if (!state.regOpen) {
+      showNotice('আবেদন বর্তমানে বন্ধ আছে!', true);
+      return;
+    }
+    const selectedLeague = document.getElementById('rTourney').value;
+    if (!selectedLeague) { showNotice('আগে একটি লিগ নির্বাচন করুন!', true); return; }
+    const newApp = {
+      id: Date.now(),
+      name: document.getElementById('rName').value.trim(),
+      ign: document.getElementById('rIgn').value.trim(),
+      uid: document.getElementById('rUid').value.trim(),
+      ovr: Number(document.getElementById('rOvr').value),
+      contact: document.getElementById('rContact').value.trim(),
+      country: selectedLeague === 'Fc Asia League Cup' ? document.getElementById('rCountry').value.trim() : '',
+      district: (selectedLeague === 'Fc BD League' || selectedLeague === 'Fc Asia League Cup') ? document.getElementById('rDistrict').value.trim() : '',
+      tourney: selectedLeague,
+      status: 'Waiting',
+      group: 'Unassigned',
+      logo: currentLogoData || defaultAvatar
+    };
+    state.apps.unshift(newApp);
+    saveState();
+    document.getElementById('regForm').reset();
+    selectLeague('', null);
+    clearLogoPreview();
+    showNotice('আবেদন সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।');
+    renderAll();
+  }
+
+  function updateAppStatus(id, status) {
+    const app = state.apps.find(a => a.id === id);
+    if (app) {
+      app.status = status;
+      saveState();
+      renderAll();
+      showNotice(`${app.ign} এর স্ট্যাটাস "${status}" করা হয়েছে।`);
+    }
+  }
+
+  function updateAppGroup(id, grp) {
+    const app = state.apps.find(a => a.id === id);
+    if (app) {
+      app.group = grp;
+      saveState();
+      renderAll();
+      showNotice(`${app.ign} কে "${grp}" এ রাখা হয়েছে।`);
+    }
+  }
+
+  function deleteApp(id) {
+    const app = state.apps.find(a => a.id === id);
+    if (!app) return;
+    if (confirm(`"${app.name} (${app.ign})" এর আবেদনটি ডিলিট করতে চান?`)) {
+      backupState = JSON.parse(JSON.stringify(state));
+      state.apps = state.apps.filter(a => a.id !== id);
+      saveState();
+      renderAll();
+      showNotice(`${app.ign} এর আবেদন ডিলিট করা হয়েছে।`, true);
+    }
+  }
+
+
+  function getGroupNameByIndex(idx) {
+    let name = '';
+    let n = idx;
+    do {
+      name = String.fromCharCode(65 + (n % 26)) + name;
+      n = Math.floor(n / 26) - 1;
+    } while (n >= 0);
+    return 'Group ' + name;
+  }
+
+  function getAllGroups() {
+    const set = new Set();
+    if (Array.isArray(state.customGroups)) {
+      state.customGroups.forEach(g => { if (g && g !== 'Unassigned') set.add(g); });
+    }
+    state.apps.forEach(a => {
+      if (a.group && a.group !== 'Unassigned') set.add(a.group);
+    });
+    state.matches.forEach(m => {
+      if (isGroupStage(m.stage)) set.add(m.stage);
+    });
+    if (set.size === 0) {
+      set.add('Group A');
+      set.add('Group B');
+    }
+    return [...set].sort((a, b) => {
+      if (a.length !== b.length) return a.length - b.length;
+      return a.localeCompare(b);
+    });
+  }
+
+  function addCustomGroup() {
+    const existing = getAllGroups();
+    const nextIdx = existing.length;
+    const suggested = getGroupNameByIndex(nextIdx);
+    const input = prompt('নতুন গ্রুপের নাম লিখুন (যেমন: ' + suggested + '):', suggested);
+    if (!input) return;
+    let name = input.trim();
+    if (!name.startsWith('Group ')) name = 'Group ' + name;
+    if (!Array.isArray(state.customGroups)) state.customGroups = [];
+    if (!state.customGroups.includes(name)) state.customGroups.push(name);
+    saveState();
+    renderAll();
+    showNotice('নতুন গ্রুপ "' + name + '" যোগ করা হয়েছে!');
+  }
+
+  function autoAssignGroups() {
+    const accepted = state.apps.filter(a => a.status === 'Accept');
+    if (!accepted.length) {
+      showNotice('আগে অন্তত ১ জন প্লেয়ারকে Accept করুন!', true);
+      return;
+    }
+    if (!Array.isArray(state.customGroups)) state.customGroups = [];
+    accepted.forEach((p, idx) => {
+      const gIdx = Math.floor(idx / 4);
+      const gName = getGroupNameByIndex(gIdx);
+      p.group = gName;
+      if (!state.customGroups.includes(gName)) state.customGroups.push(gName);
+    });
+    saveState();
+    renderAll();
+    const totalGroups = Math.ceil(accepted.length / 4);
+    showNotice(`${accepted.length} জন Accept প্লেয়ারকে মোট ${totalGroups} টি গ্রুপে (প্রতি গ্রুপে ৪ জন করে) ভাগ করা হয়েছে!`);
+  }
+
+  function toggleRegistration() {
+    state.regOpen = !state.regOpen;
+    saveState();
+    renderAll();
+    showNotice(state.regOpen ? 'আবেদন খুলে দেওয়া হয়েছে!' : 'আবেদন বন্ধ করা হয়েছে!');
+  }
+
+  function changeFormat(fmt) {
+    state.format = fmt;
+    saveState();
+    renderAll();
+    showNotice('টুর্নামেন্ট ফরম্যাট পরিবর্তন হয়েছে: ' + fmt);
+  }
+
+  function addMatch(e) {
+    e.preventDefault();
+    const m = {
+      id: Date.now(),
+      team1: document.getElementById('mTeam1').value.trim(),
+      team2: document.getElementById('mTeam2').value.trim(),
+      stage: document.getElementById('mStage').value,
+      time: document.getElementById('mTime').value.trim(),
+      s1: 0,
+      s2: 0
+    };
+    state.matches.unshift(m);
+    saveState();
+    e.target.reset();
+    renderAll();
+    showNotice('নতুন ম্যাচ যোগ করা হয়েছে!');
+  }
+
+  function updateScore(id) {
+    const s1 = Number(document.getElementById('s1-' + id).value) || 0;
+    const s2 = Number(document.getElementById('s2-' + id).value) || 0;
+    const m = state.matches.find(x => x.id === id);
+    if (m) {
+      m.s1 = s1;
+      m.s2 = s2;
+      saveState();
+      renderAll();
+      showNotice('ম্যাচের স্কোর আপডেট হয়েছে!');
+    }
+  }
+
+  function deleteMatch(id) {
+    const m = state.matches.find(x => x.id === id);
+    if (!m) return;
+    if (confirm(`"${m.team1} vs ${m.team2}" ম্যাচটি ডিলিট করতে চান?`)) {
+      state.matches = state.matches.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showNotice('ম্যাচটি ডিলিট করা হয়েছে।', true);
+    }
+  }
+
+  function clearAllData() {
+    backupState = JSON.parse(JSON.stringify(state));
+    state.apps = [];
+    state.matches = [];
+    saveState();
+    renderAll();
+    showNotice('সব ডেটা ডিলিট করা হয়েছে! ভুল হলে "রিস্টোর" বাটনে ক্লিক করুন।', true);
+  }
+
+  function restoreBackup() {
+    if (!backupState) {
+      showNotice('কোনো ব্যাকআপ পাওয়া যায়নি!', true);
+      return;
+    }
+    state = JSON.parse(JSON.stringify(backupState));
+    saveState();
+    renderAll();
+    showNotice('সব ডেটা সফলভাবে রিস্টোর হয়েছে!');
+  }
+
+  function badgeClass(status) {
+    if (status === 'Accept') return 'badge-accept';
+    if (status === 'Reject') return 'badge-reject';
+    return 'badge-waiting';
+  }
+
+  function isGroupStage(stage) {
+    return stage && (stage.startsWith('Group ') || stage === 'League Phase');
+  }
+
+  function computeStandingsForGroup(groupName = null) {
+    const map = {};
+    function ensure(name) {
+      if (!name) return;
+      if (!map[name]) map[name] = { name, mp:0, w:0, d:0, l:0, gf:0, ga:0, pts:0 };
+    }
+    state.apps.forEach(a => {
+      if (a.status === 'Accept') {
+        if (!groupName || a.group === groupName) ensure(a.ign);
+      }
+    });
+    state.matches.forEach(m => {
+      if (groupName) {
+        if (m.stage !== groupName) return;
+      } else {
+        if (!isGroupStage(m.stage)) return;
+      }
+      ensure(m.team1); ensure(m.team2);
+      const a = map[m.team1], b = map[m.team2];
+      a.mp++; b.mp++;
+      a.gf += m.s1; a.ga += m.s2;
+      b.gf += m.s2; b.ga += m.s1;
+      if (m.s1 > m.s2) { a.w++; a.pts += 3; b.l++; }
+      else if (m.s1 < m.s2) { b.w++; b.pts += 3; a.l++; }
+      else { a.d++; b.d++; a.pts++; b.pts++; }
+    });
+    return Object.values(map).sort((a,b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga));
+  }
+
+  function computeAllGoals() {
+    const map = {};
+    function ensure(name) {
+      if (!name) return;
+      if (!map[name]) map[name] = { name, gf:0, ga:0 };
+    }
+    state.apps.forEach(a => { if (a.status === 'Accept') ensure(a.ign); });
+    state.matches.forEach(m => {
+      ensure(m.team1); ensure(m.team2);
+      map[m.team1].gf += m.s1; map[m.team1].ga += m.s2;
+      map[m.team2].gf += m.s2; map[m.team2].ga += m.s1;
+    });
+    return Object.values(map).sort((a,b) => b.gf - a.gf || (b.gf - b.ga) - (a.gf - a.ga));
+  }
+
+  function getTeamLogo(teamName) {
+    if (!teamName) return defaultAvatar;
+    const found = state.apps.find(a => a.ign === teamName || a.name === teamName);
+    return (found && found.logo) ? found.logo : defaultAvatar;
+  }
+
+  function renderStandingsTableHtml(rows) {
+    if (!rows.length) return '<p style="color:var(--muted); margin:6px 0;">কোনো টিম নেই</p>';
+    return `
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th>টিম</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(t => `
+              <tr>
+                <td style="white-space:nowrap;"><img src="${getTeamLogo(t.name)}" class="avatar" style="width:26px;height:26px;margin-right:6px;" /><strong>${t.name}</strong></td>
+                <td>${t.mp}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
+                <td>${t.gf}</td><td>${t.ga}</td><td>${t.gf - t.ga}</td>
+                <td style="color:var(--green);font-weight:700;">${t.pts}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderKoMatches(list, isFinal = false) {
+    if (!list.length) return '<p style="color:var(--muted); text-align:center; font-size:0.85rem;">এখনো কোনো ম্যাচ যোগ করা হয়নি</p>';
+    return list.map(m => `
+      <div class="match-card" style="flex-direction:column; gap:6px; text-align:center;">
+        <div style="font-size:0.75rem; color:${isFinal ? 'var(--gold)' : 'var(--muted)'};">${m.stage} • ${m.time}</div>
+        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:6px;">
+          <div style="flex:1; display:flex; align-items:center; gap:6px; justify-content:flex-start; min-width:0;">
+            <img src="${getTeamLogo(m.team1)}" class="avatar" style="width:28px;height:28px;flex-shrink:0;" />
+            <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.team1}</strong>
+          </div>
+          <div class="score-pill ${isFinal ? 'final-match-pill' : ''}">${m.s1} - ${m.s2}</div>
+          <div style="flex:1; display:flex; align-items:center; gap:6px; justify-content:flex-end; min-width:0;">
+            <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.team2}</strong>
+            <img src="${getTeamLogo(m.team2)}" class="avatar" style="width:28px;height:28px;flex-shrink:0;" />
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+
+  function buildSlotHtml(code, match, fallbackT1, fallbackT2) {
+    const t1 = match ? match.team1 : fallbackT1;
+    const t2 = match ? match.team2 : fallbackT2;
+    const s1 = match ? match.s1 : '';
+    const s2 = match ? match.s2 : '';
+    const w1 = match && match.s1 > match.s2;
+    const w2 = match && match.s2 > match.s1;
+    return `
+      <div class="wc-match-slot">
+        <div class="m-code"><span>${code}</span><span>${match ? match.time : 'TBD'}</span></div>
+        <div class="wc-team-row ${w1 ? 'winner' : ''}"><span style="display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${match ? `<img src="${getTeamLogo(t1)}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;flex-shrink:0;" />` : ''}${t1}</span><span>${s1}</span></div>
+        <div class="wc-team-row ${w2 ? 'winner' : ''}"><span style="display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${match ? `<img src="${getTeamLogo(t2)}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;flex-shrink:0;" />` : ''}${t2}</span><span>${s2}</span></div>
+      </div>
+    `;
+  }
+
+  function renderWorldCupBracket() {
+    const card = document.getElementById('wcBracketCard');
+    const el = document.getElementById('wcVisualBracket');
+    if (!card || !el) return;
+    if (state.format !== 'World Cup') {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = 'block';
+
+    const groups = getAllGroups();
+    const half = Math.ceil(groups.length / 2);
+    const leftGroups = groups.slice(0, half);
+    const rightGroups = groups.slice(half);
+
+    const renderGroupChips = (arr) => arr.length
+      ? arr.map(g => {
+          const rows = computeStandingsForGroup(g);
+          const names = rows.slice(0, 4).map(r => r.name).join(', ') || 'খালি';
+          return `<div class="wc-group-chip"><strong>${g}</strong><span title="${names}">${names}</span></div>`;
+        }).join('')
+      : '<div class="wc-group-chip"><strong>গ্রুপ</strong><span>নেই</span></div>';
+
+    const r16Matches = state.matches.filter(m => m.stage === 'Round of 16');
+    const qfMatches = state.matches.filter(m => m.stage === 'Quarter Final');
+    const sfMatches = state.matches.filter(m => m.stage === 'Semi Final');
+    const thirdMatches = state.matches.filter(m => m.stage === 'Third Place');
+    const finalMatches = state.matches.filter(m => m.stage === 'Final');
+
+    const splitPair = (arr) => [arr.filter((_, i) => i % 2 === 0), arr.filter((_, i) => i % 2 === 1)];
+    const [r16L, r16R] = splitPair(r16Matches);
+    const [qfL, qfR] = splitPair(qfMatches);
+    const [sfL, sfR] = splitPair(sfMatches);
+
+    const makeSlots = (list, prefix, count, f1, f2) => {
+      let out = '';
+      const total = Math.max(count, list.length);
+      for (let i = 0; i < total; i++) {
+        out += buildSlotHtml(`${prefix} ${i + 1}`, list[i] || null, f1, f2);
+      }
+      return out;
+    };
+
+    const finalM = finalMatches[0] || null;
+    const thirdM = thirdMatches[0] || null;
+
+    el.innerHTML = `
+      <div><div class="wc-col-title">Groups L–A</div>${renderGroupChips(leftGroups)}</div>
+      <div><div class="wc-col-title">Round of 16</div>${makeSlots(r16L, 'R16', 2, '1A/2B', '1C/2D')}</div>
+      <div><div class="wc-col-title">Quarter Final</div>${makeSlots(qfL, 'QF', 1, 'W-R16', 'W-R16')}</div>
+      <div><div class="wc-col-title">Semifinal 1</div>${makeSlots(sfL, 'SF1', 1, 'W-QF', 'W-QF')}</div>
+      <div class="wc-center-trophy">
+        <div class="wc-col-title" style="margin:0;">FINAL</div>
+        <div class="wc-trophy-icon">🏆</div>
+        <div class="wc-final-box">${buildSlotHtml('FINAL', finalM, 'SF1 Winner', 'SF2 Winner')}</div>
+        <div class="wc-third-box">${buildSlotHtml('THIRD PLACE', thirdM, 'SF1 Loser', 'SF2 Loser')}</div>
+      </div>
+      <div><div class="wc-col-title">Semifinal 2</div>${makeSlots(sfR, 'SF2', 1, 'W-QF', 'W-QF')}</div>
+      <div><div class="wc-col-title">Quarter Final</div>${makeSlots(qfR, 'QF', 1, 'W-R16', 'W-R16')}</div>
+      <div><div class="wc-col-title">Round of 16</div>${makeSlots(r16R, 'R16', 2, '1E/2F', '1G/2H')}</div>
+      <div><div class="wc-col-title">Groups G–Z</div>${renderGroupChips(rightGroups)}</div>
+    `;
+  }
+
+
+  function buildUclSlotHtml(code, match, fallbackT1, fallbackT2) {
+    const t1 = match ? match.team1 : fallbackT1;
+    const t2 = match ? match.team2 : fallbackT2;
+    const s1 = match ? match.s1 : '';
+    const s2 = match ? match.s2 : '';
+    const w1 = match && match.s1 > match.s2;
+    const w2 = match && match.s2 > match.s1;
+    return `
+      <div class="ucl-slot">
+        <div class="m-code"><span>${code}</span><span>${match ? match.time : 'TBD'}</span></div>
+        <div class="ucl-team ${w1 ? 'winner' : ''}"><span style="display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${match ? `<img src="${getTeamLogo(t1)}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;flex-shrink:0;" />` : ''}${t1}</span><span>${s1}</span></div>
+        <div class="ucl-team ${w2 ? 'winner' : ''}"><span style="display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${match ? `<img src="${getTeamLogo(t2)}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;flex-shrink:0;" />` : ''}${t2}</span><span>${s2}</span></div>
+      </div>
+    `;
+  }
+
+  function renderChampionsBracket() {
+    const card = document.getElementById('uclBracketCard');
+    const el = document.getElementById('uclVisualBracket');
+    if (!card || !el) return;
+    if (state.format !== 'Champions') {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = 'block';
+
+    const poMatches = state.matches.filter(m => m.stage === 'Play-offs');
+    const r16Matches = state.matches.filter(m => m.stage === 'Round of 16');
+    const qfMatches = state.matches.filter(m => m.stage === 'Quarter Final');
+    const sfMatches = state.matches.filter(m => m.stage === 'Semi Final');
+    const finalMatches = state.matches.filter(m => m.stage === 'Final');
+
+    const splitPair = (arr) => [arr.filter((_, i) => i % 2 === 0), arr.filter((_, i) => i % 2 === 1)];
+    const [poL, poR] = splitPair(poMatches);
+    const [r16L, r16R] = splitPair(r16Matches);
+    const [qfL, qfR] = splitPair(qfMatches);
+    const [sfL, sfR] = splitPair(sfMatches);
+
+    const makeSlots = (list, prefix, count, f1, f2) => {
+      let out = '';
+      const total = Math.max(count, list.length);
+      for (let i = 0; i < total; i++) {
+        out += buildUclSlotHtml(`${prefix} ${i + 1}`, list[i] || null, f1, f2);
+      }
+      return out;
+    };
+
+    const finalM = finalMatches[0] || null;
+
+    el.innerHTML = `
+      <div><div class="ucl-col-title">Play-offs (L)</div>${makeSlots(poL, 'PO', 4, '9–16', '17–24')}</div>
+      <div><div class="ucl-col-title">Round of 16</div>${makeSlots(r16L, 'R16', 4, 'Top 8', 'W-PO')}</div>
+      <div><div class="ucl-col-title">Quarter Final</div>${makeSlots(qfL, 'QF', 2, 'W-R16', 'W-R16')}</div>
+      <div><div class="ucl-col-title">Semi Final 1</div>${makeSlots(sfL, 'SF1', 1, 'W-QF', 'W-QF')}</div>
+      <div class="ucl-center">
+        <div class="ucl-col-title" style="margin:0;">CHAMPIONS FINAL</div>
+        <div class="ucl-trophy">🏆</div>
+        <div class="ucl-final-box">${buildUclSlotHtml('FINAL', finalM, 'SF1 Winner', 'SF2 Winner')}</div>
+      </div>
+      <div><div class="ucl-col-title">Semi Final 2</div>${makeSlots(sfR, 'SF2', 1, 'W-QF', 'W-QF')}</div>
+      <div><div class="ucl-col-title">Quarter Final</div>${makeSlots(qfR, 'QF', 2, 'W-R16', 'W-R16')}</div>
+      <div><div class="ucl-col-title">Round of 16</div>${makeSlots(r16R, 'R16', 4, 'Top 8', 'W-PO')}</div>
+      <div><div class="ucl-col-title">Play-offs (R)</div>${makeSlots(poR, 'PO', 4, '9–16', '17–24')}</div>
+    `;
+  }
+
+
+  function openStatusModal(filterType) {
+    const modal = document.getElementById('statusModal');
+    const titleEl = document.getElementById('statusModalTitle');
+    const descEl = document.getElementById('statusModalDesc');
+    const listEl = document.getElementById('statusModalList');
+    if (!modal || !titleEl || !descEl || !listEl) return;
+
+    let items = state.apps;
+    if (filterType === 'Accept') {
+      items = state.apps.filter(a => a.status === 'Accept');
+      titleEl.textContent = `টুর্নামেন্টে নেওয়া প্লেয়ার (${items.length} জন)`;
+      descEl.textContent = 'এই প্লেয়ারদের আবেদন Accept করা হয়েছে এবং তারা টুর্নামেন্টে খেলছেন।';
+    } else if (filterType === 'Waiting') {
+      items = state.apps.filter(a => a.status === 'Waiting');
+      titleEl.textContent = `ওয়েটিংয়ে থাকা প্লেয়ার (${items.length} জন)`;
+      descEl.textContent = 'এই প্লেয়ারদের আবেদন এখনো পর্যালোচনা/অনুমোদনের অপেক্ষায় আছে।';
+    } else if (filterType === 'Reject') {
+      items = state.apps.filter(a => a.status === 'Reject');
+      titleEl.textContent = `বাতিলকৃত আবেদন (${items.length} জন)`;
+      descEl.textContent = 'এই আবেদনগুলো Reject করা হয়েছে।';
+    } else {
+      titleEl.textContent = `সব আবেদনকারী (${items.length} জন)`;
+      descEl.textContent = 'টুর্নামেন্টে আবেদন করা সব প্লেয়ারের তালিকা।';
+    }
+
+    listEl.innerHTML = items.length ? items.map(a => `
+      <div class="player-list-item">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <img src="${a.logo || defaultAvatar}" class="avatar" />
+          <div style="min-width:0;">
+            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${a.name} <span style="color:var(--gold);">(${a.ign})</span></div>
+            <div style="font-size:0.78rem; color:var(--muted);">OVR: ${a.ovr} • গ্রুপ: ${a.group || 'Unassigned'} • ${a.tourney}</div>
+          </div>
+        </div>
+        <span class="badge ${badgeClass(a.status)}">${a.status}</span>
+      </div>
+    `).join('') : '<p style="color:var(--muted); text-align:center;">এই ক্যাটাগরিতে কোনো প্লেয়ার নেই।</p>';
+
+    modal.classList.add('show');
+  }
+
+  function closeStatusModal() {
+    const modal = document.getElementById('statusModal');
+    if (modal) modal.classList.remove('show');
+  }
+
+
+  function setTournamentStart(val) {
+    state.tournamentStart = val || null;
+    saveState();
+    updateCountdownCard();
+    if (val) {
+      showNotice('টুর্নামেন্ট শুরুর সময় সেট করা হয়েছে!');
+    } else {
+      showNotice('টুর্নামেন্ট শুরুর সময় রিসেট করা হয়েছে।');
+    }
+  }
+
+  function clearTournamentStart() {
+    const inp = document.getElementById('adminStartDate');
+    if (inp) inp.value = '';
+    setTournamentStart(null);
+  }
+
+  function updateCountdownCard() {
+    const textEl = document.getElementById('countdownText');
+    const subEl = document.getElementById('countdownSubLabel');
+    const inp = document.getElementById('adminStartDate');
+    if (inp && state.tournamentStart && inp.value !== state.tournamentStart) {
+      inp.value = state.tournamentStart;
+    }
+    if (!textEl || !subEl) return;
+
+    if (!state.tournamentStart) {
+      textEl.textContent = 'সেট করা হয়নি';
+      subEl.textContent = 'অ্যাডমিনে ডেট দিন';
+      return;
+    }
+
+    const target = new Date(state.tournamentStart).getTime();
+    if (isNaN(target)) {
+      textEl.textContent = 'ভুল তারিখ';
+      subEl.textContent = 'টুর্নামেন্ট শুরু হতে বাকি';
+      return;
+    }
+
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      textEl.textContent = 'শুরু হয়ে গেছে!';
+      subEl.textContent = 'টুর্নামেন্ট লাইভ';
+      return;
+    }
+
+    const totalHours = Math.floor(diff / (1000 * 60 * 60));
+    const days = Math.floor(totalHours / 24);
+    const hours = totalHours % 24;
+    textEl.textContent = `${days} দিন ${hours} ঘণ্টা`;
+    subEl.textContent = 'টুর্নামেন্ট শুরু হতে বাকি';
+  }
+
+  function updateStatsCards() {
+    const total = state.apps.length;
+    const accepted = state.apps.filter(a => a.status === 'Accept').length;
+    const waiting = state.apps.filter(a => a.status === 'Waiting').length;
+    const rejected = state.apps.filter(a => a.status === 'Reject').length;
+
+    const elAll = document.getElementById('statAllCount');
+    const elAcc = document.getElementById('statAcceptCount');
+    const elWait = document.getElementById('statWaitingCount');
+    const elRej = document.getElementById('statRejectCount');
+
+    if (elAll) elAll.textContent = total;
+    if (elAcc) elAcc.textContent = accepted;
+    if (elWait) elWait.textContent = waiting;
+    updateCountdownCard();
+  }
+
+  function renderAll() {
+    updateStatsCards();
+
+        // Site Logo
+    const logoSrc = state.siteLogo || defaultSiteLogo;
+    document.getElementById('headerSiteLogo').src = logoSrc;
+    document.getElementById('adminSiteLogoPreview').src = logoSrc;
+
+    // Registration state
+    document.getElementById('regForm').style.display = state.regOpen ? 'block' : 'none';
+    document.getElementById('regClosedBox').style.display = state.regOpen ? 'none' : 'block';
+    const tBtn = document.getElementById('toggleRegBtn');
+    if (tBtn) {
+      tBtn.textContent = state.regOpen ? 'আবেদন বন্ধ করুন' : 'আবেদন খুলে দিন';
+      tBtn.className = state.regOpen ? 'btn btn-red btn-sm' : 'btn btn-green btn-sm';
+    }
+
+    // Format badge
+    document.getElementById('formatBadge').textContent = state.format;
+    document.getElementById('adminFormat').value = state.format;
+    document.getElementById('formatHint').textContent =
+      state.format === 'World Cup'
+        ? 'World Cup সিস্টেমে প্রতি গ্রুপে ৪টি করে টিম নিয়ে আলাদা পয়েন্ট টেবিল দেখানো হচ্ছে।'
+        : 'Champions সিস্টেমে সব টিমকে একটি বড় পয়েন্ট টেবিলে দেখানো হচ্ছে।';
+
+    // Accepted players datalist
+    const accepted = [...new Set(state.apps.filter(a => a.status === 'Accept').map(a => a.ign))];
+    document.getElementById('acceptedPlayersList').innerHTML = accepted.map(ign => `<option value="${ign}">`).join('');
+
+    // Public apps table
+    document.getElementById('publicAppsTable').innerHTML = state.apps.length ? state.apps.map(a => `
+      <tr>
+        <td><img src="${a.logo || defaultAvatar}" class="avatar" /> ${a.name}</td>
+        <td>${a.ign}</td>
+        <td>${a.ovr}</td>
+        <td>${a.group || 'Unassigned'}</td>
+        <td>${a.tourney}</td>
+        <td><span class="badge ${badgeClass(a.status)}">${a.status}</span></td>
+      </tr>
+    `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">কোনো আবেদন নেই</td></tr>';
+
+    // Dynamic unlimited group list
+    const allGroups = getAllGroups();
+    const grpOpts = ['Unassigned', ...allGroups];
+
+    // Dynamically populate Match Stage dropdown (#mStage)
+    const mStageEl = document.getElementById('mStage');
+    if (mStageEl) {
+      const prevStage = mStageEl.value;
+      const koStages = ['League Phase', 'Play-offs', 'Round of 16', 'Quarter Final', 'Semi Final', 'Third Place', 'Final'];
+      mStageEl.innerHTML =
+        allGroups.map(g => `<option value="${g}">${g}</option>`).join('') +
+        koStages.map(s => `<option value="${s}">${s === 'Final' ? '🏆 Final' : s}</option>`).join('');
+      if (prevStage && ([...allGroups, ...koStages].includes(prevStage))) {
+        mStageEl.value = prevStage;
+      }
+    }
+    document.getElementById('adminAppsTable').innerHTML = state.apps.length ? state.apps.map(a => `
+      <tr>
+        <td><img src="${a.logo || defaultAvatar}" class="avatar" /> ${a.name} (${a.ign})</td>
+        <td>${a.uid}<br><small style="color:var(--muted)">${a.contact}</small></td>
+        <td>
+          <select onchange="updateAppGroup(${a.id}, this.value)" style="padding:5px; font-size:0.8rem;">
+            ${grpOpts.map(g => `<option value="${g}" ${a.group === g ? 'selected' : ''}>${g}</option>`).join('')}
+          </select>
+        </td>
+        <td><span class="badge ${badgeClass(a.status)}">${a.status}</span></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-green btn-sm" onclick="updateAppStatus(${a.id},'Accept')">Accept</button>
+          <button class="btn btn-gold btn-sm" onclick="updateAppStatus(${a.id},'Waiting')">Wait</button>
+          <button class="btn btn-red btn-sm" onclick="updateAppStatus(${a.id},'Reject')">Reject</button>
+          <button class="btn btn-red btn-sm" onclick="deleteApp(${a.id})" title="আবেদন ডিলিট করুন">ডিলিট</button>
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">কোনো আবেদন নেই</td></tr>';
+
+    // Points tables: World Cup (separate groups) vs Champions (single table)
+    const ptContainer = document.getElementById('pointsTableContainer');
+    if (state.format === 'World Cup') {
+      document.getElementById('pointsSectionTitle').textContent = 'গ্রুপ পর্বের পয়েন্ট টেবিল (World Cup — প্রতি গ্রুপে ৪ টিম)';
+      const activeGroups = [...new Set([
+        ...state.apps.filter(a => a.status === 'Accept' && a.group && a.group !== 'Unassigned').map(a => a.group),
+        ...state.matches.filter(m => isGroupStage(m.stage)).map(m => m.stage)
+      ])].sort();
+
+      if (!activeGroups.length) {
+        ptContainer.innerHTML = '<p style="color:var(--muted);">এখনো কোনো গ্রুপ তৈরি হয়নি। অ্যাডমিন প্যানেল থেকে "অটো গ্রুপ ভাগ করুন" বাটনে চাপ দিন।</p>';
+      } else {
+        ptContainer.innerHTML = `<div class="group-grid">` + activeGroups.map(g => {
+          const rows = computeStandingsForGroup(g);
+          return `
+            <div class="group-box">
+              <h4><span>${g}</span> <span style="font-size:0.78rem;color:var(--muted);">${rows.length}/4 টিম</span></h4>
+              ${renderStandingsTableHtml(rows)}
+            </div>
+          `;
+        }).join('') + `</div>`;
+      }
+    } else {
+      document.getElementById('pointsSectionTitle').textContent = 'পয়েন্ট টেবিল (Champions লিগ)';
+      ptContainer.innerHTML = renderStandingsTableHtml(computeStandingsForGroup(null));
+    }
+
+    renderWorldCupBracket();
+    renderChampionsBracket();
+
+        // Knockout & Final Bracket
+    const koQf = state.matches.filter(m => m.stage === 'Round of 16' || m.stage === 'Quarter Final');
+    const koSf = state.matches.filter(m => m.stage === 'Semi Final');
+    const koFinal = state.matches.filter(m => m.stage === 'Final');
+    document.getElementById('koQfList').innerHTML = renderKoMatches(koQf, false);
+    document.getElementById('koSfList').innerHTML = renderKoMatches(koSf, false);
+    document.getElementById('koFinalList').innerHTML = renderKoMatches(koFinal, true);
+
+    // Group Fixtures
+    const grpMatches = state.matches.filter(m => isGroupStage(m.stage));
+    document.getElementById('fixturesList').innerHTML = grpMatches.length ? grpMatches.map(m => `
+      <div class="match-card">
+        <div class="team-box"><img src="${getTeamLogo(m.team1)}" class="avatar" style="width:32px;height:32px;" /><strong>${m.team1}</strong></div>
+        <div style="text-align:center;">
+          <div style="font-size:0.75rem;color:var(--gold);">${m.stage} • ${m.time}</div>
+          <div class="score-pill">${m.s1} - ${m.s2}</div>
+        </div>
+        <div class="team-box" style="justify-content:flex-end;"><strong>${m.team2}</strong><img src="${getTeamLogo(m.team2)}" class="avatar" style="width:32px;height:32px;" /></div>
+      </div>
+    `).join('') : '<p style="color:var(--muted);">কোনো গ্রুপ ম্যাচ নির্ধারিত নেই।</p>';
+
+    // Admin matches list with Score Save AND Delete button
+    document.getElementById('adminMatchesList').innerHTML = state.matches.length ? state.matches.map(m => `
+      <div class="match-card">
+        <div>
+          <img src="${getTeamLogo(m.team1)}" class="avatar" style="width:24px;height:24px;margin-right:4px;" /><strong>${m.team1}</strong> vs <img src="${getTeamLogo(m.team2)}" class="avatar" style="width:24px;height:24px;margin:0 4px;" /><strong>${m.team2}</strong>
+          <br><small style="color:var(--gold);">${m.stage} • ${m.time}</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <input type="number" id="s1-${m.id}" value="${m.s1}" style="width:56px;" />
+          <span>-</span>
+          <input type="number" id="s2-${m.id}" value="${m.s2}" style="width:56px;" />
+          <button class="btn btn-green btn-sm" onclick="updateScore(${m.id})">Save</button>
+          <button class="btn btn-red btn-sm" onclick="deleteMatch(${m.id})">ডিলিট</button>
+        </div>
+      </div>
+    `).join('') : '<p style="color:var(--muted);">কোনো ম্যাচ নেই।</p>';
+
+    // Goals Leaderboard
+    const byGoals = computeAllGoals();
+    document.getElementById('goalsTable').innerHTML = byGoals.length ? byGoals.map((t, i) => `
+      <tr>
+        <td>#${i + 1}</td>
+        <td style="white-space:nowrap;"><img src="${getTeamLogo(t.name)}" class="avatar" style="width:26px;height:26px;margin-right:6px;" /><strong>${t.name}</strong></td>
+        <td style="color:var(--green);font-weight:700;">${t.gf}</td>
+        <td style="color:var(--red);">${t.ga}</td>
+        <td>${t.gf - t.ga}</td>
+      </tr>
+    `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">ডেটা নেই</td></tr>';
+  }
+
+  loadState();
+  renderAll();
+  setInterval(updateCountdownCard, 60000);
+</script>
+</body>
+</html>
